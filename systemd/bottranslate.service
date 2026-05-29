@@ -1,0 +1,18 @@
+[Unit]
+Description=BotTranslate Telegram Assistant
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/bottranslate
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/home/ubuntu/bottranslate/.env
+ExecStart=/home/ubuntu/bottranslate/.venv/bin/python /home/ubuntu/bottranslate/run_bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
